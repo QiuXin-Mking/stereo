@@ -49,10 +49,13 @@ python3 -m venv --system-site-packages .venv
 ./calibrate \
   --web \
   --device /dev/video0 \
+  --four-eye-device /dev/video2 \
   --host 0.0.0.0 \
   --port 8765 \
   --square-mm 20
 ```
+
+`--four-eye-device /dev/video2` 是 Kilen LynxEye F1 四目流节点。厂商要求四目流必须先运行，T1 双目相机才会往左侧码带注入 IMU 数据；缺少它会导致 Kalibr 录制时 IMU 样本恒为 0。
 
 浏览器访问：
 

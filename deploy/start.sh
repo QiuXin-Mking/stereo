@@ -56,8 +56,9 @@ if remote_status; then
   echo "      远端服务已运行，直接复用。"
 else
   echo "      远端服务未运行，正在启动..."
+  # Kilen LynxEye F1 四目流必须先运行，T1 双目相机才会往码带注入 IMU 数据
   ssh -o BatchMode=yes -o ConnectTimeout=8 "$RK_HOST" \
-    "cd '$REMOTE_PROJECT' && setsid -f ./calibrate --web --device /dev/video0 --square-mm 20 --target 32 --host 0.0.0.0 --port 8765 >'$REMOTE_LOG' 2>&1 </dev/null"
+    "cd '$REMOTE_PROJECT' && setsid -f ./calibrate --web --device /dev/video0 --four-eye-device /dev/video2 --square-mm 20 --target 32 --host 0.0.0.0 --port 8765 >'$REMOTE_LOG' 2>&1 </dev/null"
   if ! wait_for_remote; then
     echo "错误：RK3588 标定服务启动失败，请查看 $REMOTE_LOG" >&2
     exit 1
